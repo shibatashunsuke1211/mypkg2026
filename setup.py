@@ -1,8 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Shunsuke Shibata <s23C1068BM@chibatech.ac.jp>
 # SPDX-License-Identifier: BSD-3-Clause
-
-import os
 from glob import glob
+import os
 
 from setuptools import find_packages, setup
 
