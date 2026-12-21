@@ -31,6 +31,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'knee_angle_publisher = knee_spring_analyzer.knee_angle_publisher:main',
         ],
     },
 )
