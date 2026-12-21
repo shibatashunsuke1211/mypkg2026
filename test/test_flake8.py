@@ -1,4 +1,6 @@
 # Copyright 2017 Open Source Robotics Foundation, Inc.
+# SPDX-License-Identifier: Apache-2.0
+# Modified by Shunsuke Shibata in 2026 to add SPDX information.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
