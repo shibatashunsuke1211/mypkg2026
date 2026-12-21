@@ -3,6 +3,8 @@
 
 """Test knee spring torque calculations."""
 
+import math
+
 from knee_spring_analyzer.spring_model import spring_torque
 import pytest
 
@@ -70,3 +72,25 @@ def test_nonlinear_overflow():
     """Detect overflow in the nonlinear spring torque."""
     with pytest.raises(ValueError, match='out of range'):
         spring_torque(1e308, 0.0, 50.0)
+
+
+def test_default_rest_angle():
+    """Check the default rest angle of 20 degrees."""
+    angle = math.radians(20.0)
+    assert spring_torque(angle, 2.0, 50.0) == pytest.approx(0.0)
+
+
+def test_torque_symmetry():
+    """Check torque symmetry around the rest angle."""
+    lower = spring_torque(math.radians(10.0), 2.0, 50.0)
+    upper = spring_torque(math.radians(30.0), 2.0, 50.0)
+    assert lower > 0
+    assert lower == pytest.approx(-upper)
+
+
+def test_cubic_relationship():
+    """Check cubic torque scaling with angular displacement."""
+    small = spring_torque(0.25, 0.0, 50.0, 0.0)
+    large = spring_torque(0.5, 0.0, 50.0, 0.0)
+    assert small < 0
+    assert large == pytest.approx(8.0 * small)
