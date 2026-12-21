@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 Shunsuke Shibata <s23C1068BM@chibatech.ac.jp>
+# SPDX-License-Identifier: BSD-3-Clause
+
+name: test
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: ros2_ws/src/mypkg
+
+      - name: Install test dependencies
+        run: |
+          apt-get update
+          apt-get install -y \
+            python3-pytest \
+            python3-colcon-common-extensions \
+            ros-jazzy-ament-copyright \
+            ros-jazzy-ament-flake8 \
+            ros-jazzy-ament-pep257 \
+            ros-jazzy-sensor-msgs \
+            ros-jazzy-launch-ros \
+            util-linux
+
+      - name: Check environment
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          cat /etc/os-release
+          python3 --version
+          echo "$ROS_DISTRO"
+
+      - name: Build and test
+        run: |
+          bash ./ros2_ws/src/mypkg/test/test.bash "$GITHUB_WORKSPACE"
