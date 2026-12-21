@@ -30,6 +30,9 @@ jobs:
             ros-jazzy-ament-pep257 \
             ros-jazzy-sensor-msgs \
             ros-jazzy-launch-ros \
+            gnuplot-nox \
+            imagemagick \
+            fonts-dejavu-core \
             util-linux
 
       - name: Check environment
@@ -43,3 +46,9 @@ jobs:
       - name: Build and test
         run: |
           bash ./ros2_ws/src/mypkg/test/test.bash "$GITHUB_WORKSPACE"
+
+      - name: Test spring torque visualization
+        run: |
+          gnuplot --version
+          convert -version
+          bash ./ros2_ws/src/mypkg/test/test_plot.bash
