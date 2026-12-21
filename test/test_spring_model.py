@@ -35,3 +35,38 @@ def test_rest_angle():
 def test_reverse_direction():
     """Check the restoring torque for negative displacement."""
     assert spring_torque(-0.5, 2.0, 50.0, 0.0) == pytest.approx(7.25)
+
+
+def test_negative_linear_coefficient():
+    """Reject a negative linear spring coefficient."""
+    with pytest.raises(ValueError):
+        spring_torque(0.5, -2.0, 0.0)
+
+
+@pytest.mark.parametrize('angle', [
+    float('nan'),
+    float('inf'),
+    float('-inf'),
+])
+def test_nonfinite_angle(angle):
+    """Reject non-finite knee joint angles."""
+    with pytest.raises(ValueError):
+        spring_torque(angle, 2.0, 0.0)
+
+
+def test_negative_nonlinear_coefficient():
+    """Reject a negative nonlinear spring coefficient."""
+    with pytest.raises(ValueError):
+        spring_torque(0.5, 2.0, -50.0)
+
+
+def test_linear_overflow():
+    """Detect overflow in the linear spring torque."""
+    with pytest.raises(ValueError, match='out of range'):
+        spring_torque(1e308, 10.0, 0.0)
+
+
+def test_nonlinear_overflow():
+    """Detect overflow in the nonlinear spring torque."""
+    with pytest.raises(ValueError, match='out of range'):
+        spring_torque(1e308, 0.0, 50.0)
