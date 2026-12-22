@@ -241,6 +241,16 @@ GitHub Actionsでは、リポジトリへのpush時に上記のテストを実�
 - 衣笠哲也、大須賀公一、土師貴史 共著『受動歩行ロボットのすすめ ―重力だけで2足歩行するロボットのつくりかた―』コロナ社、2016年。
   - 回転運動におけるトルク（p. 73）と線形ばねの復元力（p. 84）について参考にしました。
 
+- Haider, Z., Ajaj, R. M., Seneviratne, L. (2022).
+  [On the Aeroelasticity of the Active Span and Passive Pitching Polymorphing Wing: A Parametric Study](https://doi.org/10.3390/aerospace9090483).
+  Aerospace, 9(9), 483.
+  - 非線形ねじりばねの剛性と硬化特性（式（19）、（20））について参照しました。
+
+- Etenzi, E., Borzuola, R., Grabowski, A. M. (2020).
+  [Passive-elastic knee-ankle exoskeleton reduces the metabolic cost of walking](https://doi.org/10.1186/s12984-020-00719-w).
+  Journal of NeuroEngineering and Rehabilitation, 17, 104.
+  - 歩行支援機構におけるばね剛性の比較とトルクの算出方法について参照しました。
+
 ## ライセンス
 
 このソフトウェアパッケージは、3条項BSDライセンスの下、
