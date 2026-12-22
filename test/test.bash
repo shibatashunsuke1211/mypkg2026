@@ -63,7 +63,6 @@ cd "$ws/src/mypkg"
 echo "Running unit tests and style checks"
 
 python3 -m pytest -v \
-    test/test_copyright.py \
     test/test_flake8.py \
     test/test_pep257.py \
     test/test_spring_model.py

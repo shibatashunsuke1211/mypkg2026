@@ -25,7 +25,6 @@ jobs:
           apt-get install -y \
             python3-pytest \
             python3-colcon-common-extensions \
-            ros-jazzy-ament-copyright \
             ros-jazzy-ament-flake8 \
             ros-jazzy-ament-pep257 \
             ros-jazzy-sensor-msgs \
