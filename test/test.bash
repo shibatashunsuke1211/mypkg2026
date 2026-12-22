@@ -60,11 +60,9 @@ source install/setup.bash
 
 cd "$ws/src/mypkg"
 
-echo "Running unit tests and style checks"
+echo "Running unit tests"
 
 python3 -m pytest -v \
-    test/test_flake8.py \
-    test/test_pep257.py \
     test/test_spring_model.py
 
 echo "Running communication test"

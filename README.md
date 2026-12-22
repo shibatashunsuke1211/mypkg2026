@@ -242,7 +242,6 @@ $ gnuplot spring_torque.gp
 - colcon（ビルドに使用）
 - Bash（テストに使用）
 - pytest（テストに使用）
-- ament_flake8、ament_pep257（テストに使用）
 - util-linux、coreutils（テストに使用）
 - gnuplot（グラフの描画に使用）
 - fonts-dejavu-core（グラフのフォントに使用）
@@ -310,8 +309,4 @@ GitHub Actionsでは、リポジトリへのpush時に上記のテストを実�
 
 - ノード、launchファイル、テストスクリプトおよびGitHub Actionsの作成にあたり、以下の講義資料を参考にしています。
   - https://github.com/tarolab-cit/lectures/tree/main/robosys2026
-- 以下のテストファイルには[Apache License 2.0](LICENSES/Apache-2.0.txt)が適用されます。
-  - `test/test_flake8.py`
-  - `test/test_pep257.py`
-  - Copyright 2015, 2017 Open Source Robotics Foundation, Inc.
 - © 2026 Shunsuke Shibata
