@@ -51,19 +51,25 @@ $ ros2 topic echo /spring_torques
 
 ### ノードを個別に起動する場合
 
-膝関節角度の配信
+ターミナル1で膝関節角度を配信します。
 
 ```bash
 $ ros2 run knee_spring_analyzer knee_angle_publisher
 ```
 
-復元トルクの計算（別のターミナルで実行）
+ターミナル2で復元トルクを計算して配信します。
 
 ```bash
 $ ros2 run knee_spring_analyzer spring_torque_calculator
 ```
 
-各ノードは`Ctrl+C`で終了できます。
+ターミナル3で計算結果を確認します。
+
+```bash
+$ ros2 topic echo /spring_torques
+```
+
+同時起動の場合と同様に、`effort`に4種類の復元トルク（N·m）が表示されます。
 
 ## ノードとトピック
 
